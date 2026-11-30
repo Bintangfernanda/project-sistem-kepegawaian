@@ -27,6 +27,11 @@
             <a href="{{ route('reports.index') }}" class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}">
                 <span>Laporan</span>
             </a>
+            @if (auth()->user()->role === 'admin')
+                <a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
+                    <span>Manajemen Akun</span>
+                </a>
+            @endif
         </nav>
 
         <div class="sidebar-footer">
